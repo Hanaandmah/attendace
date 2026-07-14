@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chindamanee School - My Attendance</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="notification-container" class="notification-container"></div>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <div class="logo-area">
+                <div class="logo-icon"></div>
+                <div>
+                    <h2>Chindamanee School</h2>
+                    <p>Student Portal</p>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item">Dashboard</a>
+                <a href="classes.html" class="nav-item">My Classes</a>
+                <a href="attendance.html" class="nav-item active">My Attendance</a>
+                <a href="messages.html" class="nav-item">Inbox Alerts</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div style="padding: 10px; border-top: 1px solid rgba(255,255,255,0.1); margin-bottom: 10px; font-size: 0.85rem; color: #b0bec5;">
+                    <span style="display: block; font-weight: bold; color: #fff;">John Doe</span>
+                    <span>ID: #CMS-1042</span>
+                </div>
+                <a href="login.html" class="nav-item logout">Logout</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="content-header">
+                <h1>My Attendance Report</h1>
+                <p style="color: #6c757d; margin-top: 5px;">Review your personal clock-in records, compliance stats, and monthly trends.</p>
+            </header>
+
+            <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 25px;">
+                <div class="workspace-card" style="border-left: 4px solid #28a745; margin-bottom: 0;">
+                    <span style="font-size: 0.85rem; color: #6c757d; font-weight: bold; display: block; margin-bottom: 5px;">YOUR ATTENDANCE RATE</span>
+                    <span style="font-size: 1.8rem; font-weight: bold; color: #28a745;">96.8%</span>
+                    <p style="font-size: 0.75rem; color: #888; margin: 4px 0 0 0;">Excellent! Above the 90% threshold requirement.</p>
+                </div>
+                <div class="workspace-card" style="border-left: 4px solid #007bff; margin-bottom: 0;">
+                    <span style="font-size: 0.85rem; color: #6c757d; font-weight: bold; display: block; margin-bottom: 5px;">DAYS PRESENT (THIS TERM)</span>
+                    <span style="font-size: 1.8rem; font-weight: bold; color: #333;">61 / 63</span>
+                </div>
+                <div class="workspace-card" style="border-left: 4px solid #ffc107; margin-bottom: 0;">
+                    <span style="font-size: 0.85rem; color: #6c757d; font-weight: bold; display: block; margin-bottom: 5px;">TOTAL LATE ARRIVALS</span>
+                    <span style="font-size: 1.8rem; font-weight: bold; color: #ffc107;">2</span>
+                </div>
+            </section>
+
+            <section class="workspace-card" style="margin-bottom: 25px; padding: 20px;">
+                <h4 style="margin-bottom: 12px; color: #495057;">Filter by Academic Month</h4>
+                <form id="attendance-filter-form" style="display: grid; grid-template-columns: 1fr auto; gap: 15px; align-items: end; max-width: 500px;">
+                    <div>
+                        <select id="filter-month" style="width: 100%; padding: 10px; border: 1px solid #ced4da; border-radius: 4px; background-color: #fff; font-size: 0.9rem;">
+                            <option value="2026-07">July 2026 (Current Month)</option>
+                            <option value="2026-06">June 2026</option>
+                            <option value="2026-05">May 2026</option>
+                            <option value="2026-04">April 2026</option>
+                        </select>
+                    </div>
+                    <div>
+                        <button type="submit" style="padding: 11px 24px; background-color: #5c6bc0; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">
+                            View Logs
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="workspace-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-wrap: wrap; gap: 10px;">
+                    <h3 style="margin: 0;">Detailed Timecard History</h3>
+                    <span style="font-size: 0.85rem; color: #6c757d;">Showing logs for user: <strong>John Doe (Grade 10-A)</strong></span>
+                </div>
+
+                <div style="overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;">
+                        <thead>
+                            <tr style="border-bottom: 2px solid #dee2e6; color: #495057; font-weight: bold; background-color: #f8f9fa;">
+                                <th style="padding: 12px;">Date</th>
+                                <th style="padding: 12px;">Day of Week</th>
+                                <th style="padding: 12px;">Terminal Check-in Time</th>
+                                <th style="padding: 12px;">Status</th>
+                                <th style="padding: 12px;">Remarks / Verification Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody id="student-attendance-tbody">
+                            <tr style="border-bottom: 1px solid #dee2e6;">
+                                <td style="padding: 12px; font-weight: 500;">2026-07-13</td>
+                                <td style="padding: 12px; color: #495057;">Monday</td>
+                                <td style="padding: 12px;">07:45 AM</td>
+                                <td style="padding: 12px;">
+                                    <span style="padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: bold; background-color: #d4edda; color: #155724;">On Time</span>
+                                </td>
+                                <td style="padding: 12px; color: #6c757d; font-size: 0.85rem;">Checked-in at Kiosk Entrance A</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #dee2e6;">
+                                <td style="padding: 12px; font-weight: 500;">2026-07-10</td>
+                                <td style="padding: 12px; color: #495057;">Friday</td>
+                                <td style="padding: 12px;">08:14 AM</td>
+                                <td style="padding: 12px;">
+                                    <span style="padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: bold; background-color: #fff3cd; color: #856404;">Tardy</span>
+                                </td>
+                                <td style="padding: 12px; color: #c0392b; font-size: 0.85rem; font-weight: 500;">Late: Arrived 14 mins past morning bell</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #dee2e6;">
+                                <td style="padding: 12px; font-weight: 500;">2026-07-09</td>
+                                <td style="padding: 12px; color: #495057;">Thursday</td>
+                                <td style="padding: 12px; color: #bbb;">--:--</td>
+                                <td style="padding: 12px;">
+                                    <span style="padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: bold; background-color: #e2e3e5; color: #383d41;">Excused</span>
+                                </td>
+                                <td style="padding: 12px; color: #6c757d; font-size: 0.85rem;">Medical Leave (Doctor slip submitted)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+</body>
+</html>
